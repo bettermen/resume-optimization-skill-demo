@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skill 开发场景 #18 · 简历优化 — 两步走消除 AI 味</title>
+<style>
+  :root {
+    --bg: #f7f8fa;
+    --card: #ffffff;
+    --border: #e5e7eb;
+    --text: #1f2937;
+    --text-soft: #6b7280;
+    --primary: #2563eb;
+    --primary-light: #eff6ff;
+    --danger: #dc2626;
+    --danger-light: #fef2f2;
+    --success: #059669;
+    --success-light: #ecfdf5;
+    --warn: #d97706;
+    --warn-light: #fffbeb;
+    --shadow: 0 1px 3px 0 rgba(0,0,0,0.07), 0 1px 2px 0 rgba(0,0,0,0.04);
+    --shadow-lg: 0 10px 25px -5px rgba(0,0,0,0.08), 0 8px 10px -6px rgba(0,0,0,0.04);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 900px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 50%, #3b82f6 100%);
+    color: #fff;
+    border-radius: 16px;
+    padding: 40px 36px;
+    margin-bottom: 32px;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    right: -60px; top: -60px;
+    width: 220px; height: 220px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 50%;
+  }
+  .hero .tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(4px);
+    padding: 4px 14px;
+    border-radius: 100px;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+  .hero h1 { font-size: 30px; font-weight: 700; margin-bottom: 12px; letter-spacing: -0.5px; }
+  .hero .sub { font-size: 16px; opacity: 0.92; max-width: 640px; }
+
+  /* Section */
+  section { margin-bottom: 36px; }
+  .sec-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 18px;
+    color: var(--text);
+  }
+  .sec-title .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px; height: 30px;
+    background: var(--primary);
+    color: #fff;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  /* Pain point cards */
+  .pain-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .pain-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 18px;
+    box-shadow: var(--shadow);
+  }
+  .pain-card .icon {
+    font-size: 22px;
+    margin-bottom: 8px;
+  }
+  .pain-card h4 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+  .pain-card p { font-size: 13px; color: var(--text-soft); line-height: 1.6; }
+
+  /* Flow */
+  .flow-wrap {
+    display: grid;
+    grid-template-columns: 1fr 60px 1fr 60px 1fr;
+    align-items: stretch;
+    gap: 0;
+    margin-top: 8px;
+  }
+  .flow-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+  }
+  .flow-box.start { border-top: 3px solid var(--text-soft); }
+  .flow-box.step1 { border-top: 3px solid var(--primary); }
+  .flow-box.step2 { border-top: 3px solid var(--success); }
+  .flow-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-soft);
+    font-size: 22px;
+  }
+  .flow-box .step-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .flow-box.start .step-label { color: var(--text-soft); }
+  .flow-box.step1 .step-label { color: var(--primary); }
+  .flow-box.step2 .step-label { color: var(--success); }
+  .flow-box h4 { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+  .flow-box .skill-pill {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 100px;
+    margin-bottom: 8px;
+  }
+  .flow-box.step1 .skill-pill { background: var(--primary-light); color: var(--primary); }
+  .flow-box.step2 .skill-pill { background: var(--success-light); color: var(--success); }
+  .flow-box p { font-size: 13px; color: var(--text-soft); line-height: 1.6; }
+  .flow-box ul { margin-top: 6px; padding-left: 16px; }
+  .flow-box ul li { font-size: 13px; color: var(--text-soft); margin-bottom: 3px; }
+
+  /* Before / After comparison */
+  .compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 8px;
+  }
+  .compare-col {
+    border-radius: 12px;
+    padding: 22px 20px;
+    box-shadow: var(--shadow);
+  }
+  .compare-col.before { background: var(--danger-light); border: 1px solid #fecaca; }
+  .compare-col.after { background: var(--success-light); border: 1px solid #a7f3d0; }
+  .compare-col .head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 14px;
+  }
+  .compare-col.before .head { color: var(--danger); }
+  .compare-col.after .head { color: var(--success); }
+  .compare-col .item { margin-bottom: 14px; }
+  .compare-col .item:last-child { margin-bottom: 0; }
+  .compare-col .item-pos { font-size: 11px; font-weight: 700; color: var(--text-soft); margin-bottom: 4px; letter-spacing: 0.5px; }
+  .compare-col .item-text { font-size: 13.5px; line-height: 1.65; }
+  .compare-col.before .item-text { color: #7f1d1d; }
+  .compare-col.after .item-text { color: #064e3b; }
+
+  /* Steps list */
+  .steps {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+  }
+  .steps ol { list-style: none; counter-reset: step; }
+  .steps ol li {
+    counter-increment: step;
+    position: relative;
+    padding-left: 44px;
+    margin-bottom: 18px;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .steps ol li:last-child { margin-bottom: 0; }
+  .steps ol li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0; top: 0;
+    width: 30px; height: 30px;
+    background: var(--primary);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .steps ol li b { color: var(--primary); }
+  .steps .cmd {
+    display: inline-block;
+    background: #f3f4f6;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-family: "SF Mono", "Fira Code", Consolas, monospace;
+    font-size: 12.5px;
+    color: #374151;
+    margin: 0 2px;
+  }
+
+  /* Audience */
+  .audience-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  .audience-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 14px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .audience-card .icon { font-size: 24px; margin-bottom: 6px; }
+  .audience-card .label { font-size: 13px; font-weight: 600; }
+
+  /* Skill detail table */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    font-size: 13.5px;
+  }
+  thead { background: #f9fafb; }
+  th, td {
+    text-align: left;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  th { font-weight: 600; color: var(--text); font-size: 13px; }
+  td { color: var(--text-soft); }
+  tbody tr:last-child td { border-bottom: none; }
+  td:first-child { font-weight: 600; color: var(--text); }
+
+  /* Insight box */
+  .insight {
+    background: var(--warn-light);
+    border-left: 3px solid var(--warn);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-top: 16px;
+    font-size: 13.5px;
+    line-height: 1.7;
+  }
+  .insight b { color: var(--warn); }
+
+  .footer-note {
+    text-align: center;
+    color: var(--text-soft);
+    font-size: 12px;
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Hero -->
+  <div class="hero">
+    <span class="tag">SKILL 应用场景 #18</span>
+    <h1>简历优化 · 两步走消除 AI 味</h1>
+    <p class="sub">第一步用 <b>resume-assistant</b> 重组内容、量化成果；第二步用 <b>humanizer</b> 去掉 AI 空洞修饰词。最终简历既专业，又像本人写的。</p>
+  </div>
+
+  <!-- 痛点 -->
+  <section>
+    <div class="sec-title"><span class="num">!</span>为什么简历需要"两步走"</div>
+    <div class="pain-grid">
+      <div class="pain-card">
+        <div class="icon">📊</div>
+        <h4>成果没量化</h4>
+        <p>"负责用户增长"——增长了多少？周期多长？HR 看不到价值密度，直接划走。</p>
+      </div>
+      <div class="pain-card">
+        <div class="icon">🗯️</div>
+        <h4>措辞太口语</h4>
+        <p>"做了个活动效果还行"——简历不是聊天记录，专业度不够，第一轮就被筛掉。</p>
+      </div>
+      <div class="pain-card">
+        <div class="icon">🤖</div>
+        <h4>AI 重写有"味"</h4>
+        <p>"具有丰富的 XX 经验""在 XX 领域有深刻理解"——HR 一眼识破，AI 味直接扣分。</p>
+      </div>
+    </div>
+    <div class="insight">
+      <b>核心矛盾：</b>直接让 AI 重写 → 措辞千篇一律、空洞修饰词扎堆 → 暴露"这是 AI 写的"。HR 每天看几百份简历，AI 味比口语化更致命——它传递的信号是"求职者自己都没认真对待"。
+    </div>
+  </section>
+
+  <!-- 两步走方案 -->
+  <section>
+    <div class="sec-title"><span class="num">→</span>解决方案：两个 Skill 协同</div>
+    <div class="flow-wrap">
+      <div class="flow-box start">
+        <div class="step-label">输入</div>
+        <h4>原始简历素材</h4>
+        <p>口语化经历、未量化的成果、散乱的项目描述。可能是 PDF、Word，或一段纯文本。</p>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box step1">
+        <div class="step-label">第一步</div>
+        <span class="skill-pill">resume-assistant</span>
+        <h4>重组 + 量化</h4>
+        <ul>
+          <li>按 STAR / 项目导向模板重组</li>
+          <li>补齐缺失的数字维度（不编造，要求用户提供）</li>
+          <li>JD 关键词匹配对齐</li>
+          <li>输出结构化 Markdown 版本</li>
+        </ul>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box step2">
+        <div class="step-label">第二步</div>
+        <span class="skill-pill">humanizer</span>
+        <h4>去 AI 味润色</h4>
+        <ul>
+          <li>扫除 24 类 AI 写作痕迹</li>
+          <li>砍掉空洞修饰词与排比陷阱</li>
+          <li>句式长短交错，加入"人味"</li>
+          <li>输出可投递的最终版</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Before / After 对比 -->
+  <section>
+    <div class="sec-title"><span class="num">A/B</span>效果对比：同一段经历的三种写法</div>
+    <div class="compare">
+      <div class="compare-col before">
+        <div class="head">✗ 原始（口语化·无量化）</div>
+        <div class="item">
+          <div class="item-pos">项目经历</div>
+          <div class="item-text">负责公司用户增长，做了几个活动，效果还行，用户涨了不少。还优化了注册流程，体验变好了。</div>
+        </div>
+        <div class="item">
+          <div class="item-pos">工作职责</div>
+          <div class="item-text">带团队做产品迭代，跟开发沟通需求，保证项目按时上线。</div>
+        </div>
+      </div>
+      <div class="compare-col after">
+        <div class="head">✓ 终稿（量化 + 去AI味）</div>
+        <div class="item">
+          <div class="item-pos">项目经历</div>
+          <div class="item-text">主导 Q2 用户增长项目，策划并落地 4 场拉新活动，季度新增注册用户 12.6 万，环比 +38%。重构注册流程后，关键转化率从 41% 提到 57%。</div>
+        </div>
+        <div class="item">
+          <div class="item-pos">工作职责</div>
+          <div class="item-text">带 5 人产品小组，负责 App 双周迭代节奏。期间 8 个版本按时上线，需求按期交付率 100%。</div>
+        </div>
+      </div>
+    </div>
+    <div class="insight" style="background: var(--primary-light); border-left-color: var(--primary);">
+      <b style="color: var(--primary);">中间态（第一步产物，还没润色）：</b>"带领团队推动产品持续迭代，深度参与需求沟通与项目交付，保障项目高质量按时上线，显著提升团队协作效率。" —— 结构对了，但"深度参与""高质量""显著提升"全是 AI 常用词，过不了 HR 的眼。这就是为什么要走第二步。
+    </div>
+  </section>
+
+  <!-- 两个 Skill 详解 -->
+  <section>
+    <div class="sec-title"><span class="num">01</span>第一步 Skill：resume-assistant</div>
+    <table>
+      <thead>
+        <tr><th style="width:24%">维度</th><th>说明</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>核心能力</td><td>从 0 生成简历 / 按 JD 定制 / 无 JD 润色 / 版本对比 / 匹配度打分 / 多轮细修 / PDF 导出</td></tr>
+        <tr><td>防幻觉铁律</td><td>不编造素材里没有的事实（数字、项目、技术栈一律不可凭空补），所有改写动作可溯源</td></tr>
+        <tr><td>量化补齐</td><td>识别"缺数字"的经历，要求用户补充而非编造；用占位符标注待填项</td></tr>
+        <tr><td>JD 对齐</td><td>提取目标岗位关键词，重写经历使其与 JD 高匹配，并标注三维度防幻觉证据</td></tr>
+        <tr><td>版本管理</td><td>首份自动成为 master，定制/改写派生子版本，不覆盖原始简历</td></tr>
+        <tr><td>输出格式</td><td>Markdown + 可视化 HTML（三主题：ATS-safe / modern / compact）</td></tr>
+        <tr><td>边界</td><td>不做 OCR 扫描件、不做求职跟踪、不做完整面试题库（仅出轻量战略附录）</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <div class="sec-title"><span class="num">02</span>第二步 Skill：humanizer</div>
+    <table>
+      <thead>
+        <tr><th style="width:24%">维度</th><th>说明</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>核心能力</td><td>识别并清除 AI 生成文本的痕迹，让文字读起来像真人写的</td></tr>
+        <tr><td>覆盖模式</td><td>24 类 AI 写作模式，包括内容/语言/风格/沟通/填充词五大类</td></tr>
+        <tr><td>高频AI词</td><td>砍掉 "此外 / 至关重要 / 凸显 / 深度融入 / 赋能 / 助力 / 持续推动" 等高频空洞词</td></tr>
+        <tr><td>句式陷阱</td><td>修掉排比三连（Rule of Three）、"不仅…更是…"负向并列、伪深度 -ing 短语</td></tr>
+        <tr><td>语气调整</td><td>去掉谄媚语气、知识截止声明、夸张收尾，加入第一人称视角</td></tr>
+        <tr><td>节奏控制</td><td>句式长短交错、允许适度跑题，避免整齐划一的算法腔</td></tr>
+        <tr><td>依据</td><td>基于 Wikipedia "Signs of AI writing" 维护的数千条 AI 文本观察</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 操作步骤 -->
+  <section>
+    <div class="sec-title"><span class="num">▶</span>实际操作步骤</div>
+    <div class="steps">
+      <ol>
+        <li>提供简历素材（粘贴文本、上传 PDF/Word，或直接口述经历），并给出目标岗位 JD（可选，有 JD 效果更好）。</li>
+        <li>触发 <b>resume-assistant</b>：回答三个 Preflight 问题（模板风格 / 简历长度 / 语言），它会自动路由到 <span class="cmd">tailor</span>（有JD）或 <span class="cmd">rewrite</span>（无JD）模式。</li>
+        <li>第一步产出：结构化 Markdown 简历，成果已量化、经历已按模板重组、待填占位符已标注——此刻 <b>内容对了，但措辞可能偏 AI</b>。</li>
+        <li>把第一步的 Markdown 简历交给 <b>humanizer</b>：说"帮我去除这份简历的 AI 味"。</li>
+        <li>第二步产出：扫描并替换 24 类 AI 写作痕迹，句式调自然，输出"像本人写的"最终版。</li>
+        <li>检查占位符：把 <span class="cmd">[电话待填写]</span> <span class="cmd">[邮箱待填写]</span> 等占位项补上真实信息。投递前务必确认。</li>
+        <li>（可选）让 resume-assistant 导出 PDF：<span class="cmd">export</span> 模式，选 ATS-safe 主题，适合直接投递。</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 适用人群 -->
+  <section>
+    <div class="sec-title"><span class="num">◎</span>适合谁用</div>
+    <div class="audience-grid">
+      <div class="audience-card"><div class="icon">👔</div><div class="label">正在求职的职场人</div></div>
+      <div class="audience-card"><div class="icon">🔄</div><div class="label">准备跳槽的同学</div></div>
+      <div class="audience-card"><div class="icon">🎓</div><div class="label">应届毕业生</div></div>
+      <div class="audience-card"><div class="icon">📄</div><div class="label">想提升简历质量的人</div></div>
+    </div>
+  </section>
+
+  <div class="footer-note">
+    Skill 应用场景 #18 · 简历优化 — resume-assistant + humanizer 双 Skill 协同
+  </div>
+
+</div>
+</body>
+</html>
